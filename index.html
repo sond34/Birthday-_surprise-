@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+<style>
+body{
+background:black;
+color:white;
+text-align:center;
+font-family:Arial;
+padding-top:100px;
+}
+#video{display:none;}
+</style>
+</head>
+
+<body>
+
+<h1>Your Birthday Surprise Opens In 🎁</h1>
+<h2 id="countdown"></h2>
+
+<div id="video">
+<h2>Happy Birthday ❤️</h2>
+<video width="400" controls autoplay>
+<source src="birthday.mp4" type="video/mp4">
+</video>
+</div>
+
+<script>
+var birthday = new Date("March 18, 2026 00:00:00").getTime();
+
+var timer = setInterval(function(){
+
+var now = new Date().getTime();
+var distance = birthday - now;
+
+var days = Math.floor(distance/(1000*60*60*24));
+var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+
+if(distance < 0){
+clearInterval(timer);
+document.getElementById("countdown").style.display="none";
+document.getElementById("video").style.display="block";
+}
+
+},1000);
+</script>
+
+</body>
+</html>
