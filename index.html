@@ -1,54 +1,109 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Birthday Surprise</title>
+
+<title>Birthday Surprise 🎂</title>
+
 <style>
+
 body{
-background:black;
-color:white;
+background: linear-gradient(135deg,#ff6ec4,#7873f5);
+font-family: Arial;
 text-align:center;
-font-family:Arial;
+color:white;
 padding-top:100px;
+overflow:hidden;
 }
-#video{display:none;}
+
+h1{
+font-size:40px;
+}
+
+#countdown{
+font-size:40px;
+margin-top:20px;
+}
+
+#video{
+display:none;
+margin-top:40px;
+}
+
+.balloon{
+position:absolute;
+bottom:-150px;
+font-size:40px;
+animation: float 10s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-1000px);}
+}
+
 </style>
+
 </head>
 
 <body>
 
-<h1>Your Birthday Surprise Opens In 🎁</h1>
+<h1>🎂 Birthday Surprise Loading 🎂</h1>
+
+<p>Wait for the countdown to end...</p>
+
 <h2 id="countdown"></h2>
 
 <div id="video">
+
 <h2>Happy Birthday ❤️</h2>
-<video width="400" controls autoplay>
-<source src="birthday.mp4" type="video/mp4">
-</video>
+
+<iframe width="400" height="250"
+src="PASTE_YOUR_VIDEO_LINK_HERE"
+frameborder="0"
+allowfullscreen>
+</iframe>
+
 </div>
 
+<div class="balloon" style="left:10%">🎈</div>
+<div class="balloon" style="left:30%">🎈</div>
+<div class="balloon" style="left:50%">🎈</div>
+<div class="balloon" style="left:70%">🎈</div>
+<div class="balloon" style="left:90%">🎈</div>
+
 <script>
+
 var birthday = new Date("March 18, 2026 00:00:00").getTime();
 
 var timer = setInterval(function(){
 
 var now = new Date().getTime();
+
 var distance = birthday - now;
 
 var days = Math.floor(distance/(1000*60*60*24));
+
 var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
 var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+
 var seconds = Math.floor((distance%(1000*60))/1000);
 
 document.getElementById("countdown").innerHTML =
 days+"d "+hours+"h "+minutes+"m "+seconds+"s";
 
 if(distance < 0){
+
 clearInterval(timer);
+
 document.getElementById("countdown").style.display="none";
+
 document.getElementById("video").style.display="block";
+
 }
 
 },1000);
+
 </script>
 
 </body>
