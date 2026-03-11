@@ -7,12 +7,20 @@
 <style>
 
 body{
-background: linear-gradient(135deg,#ff6ec4,#7873f5);
-font-family: Arial;
+margin:0;
+font-family:Arial;
 text-align:center;
 color:white;
-padding-top:100px;
-overflow:hidden;
+
+background-image:url("https://images.unsplash.com/photo-1513151233558-d860c5398176");
+background-size:cover;
+background-position:center;
+}
+
+.overlay{
+background:rgba(0,0,0,0.6);
+height:100vh;
+padding-top:120px;
 }
 
 h1{
@@ -20,7 +28,7 @@ font-size:40px;
 }
 
 #countdown{
-font-size:40px;
+font-size:45px;
 margin-top:20px;
 }
 
@@ -29,16 +37,9 @@ display:none;
 margin-top:40px;
 }
 
-.balloon{
-position:absolute;
-bottom:-150px;
-font-size:40px;
-animation: float 10s infinite;
-}
-
-@keyframes float{
-0%{transform:translateY(0);}
-100%{transform:translateY(-1000px);}
+.decor{
+font-size:35px;
+margin-top:30px;
 }
 
 </style>
@@ -47,46 +48,48 @@ animation: float 10s infinite;
 
 <body>
 
-<h1>🎂 Birthday Surprise Loading 🎂</h1>
+<div class="overlay">
 
-<p>Wait for the countdown to end...</p>
+<h1>🎂 Birthday Surprise 🎂</h1>
 
-<h2 id="countdown"></h2>
+<div class="decor">
+🎈 🎁 🎂 🎈 🎁 🎂 🎈
+</div>
+
+<p>Your surprise will unlock soon...</p>
+
+<div id="countdown"></div>
 
 <div id="video">
 
 <h2>Happy Birthday ❤️</h2>
 
-<iframe width="400" height="250"
-src=""
+<iframe width="420" height="250"
+src="https://sond34.github.io/birthday-surprise/"
 frameborder="0"
 allowfullscreen>
 </iframe>
 
 </div>
 
-<div class="balloon" style="left:10%">🎈</div>
-<div class="balloon" style="left:30%">🎈</div>
-<div class="balloon" style="left:50%">🎈</div>
-<div class="balloon" style="left:70%">🎈</div>
-<div class="balloon" style="left:90%">🎈</div>
+<div class="decor">
+🎁 🎂 🎈 🎁 🎂 🎈 🎁
+</div>
+
+</div>
 
 <script>
 
-var birthday = new Date("March 18, 2026 00:00:00").getTime();
+var countDownDate = new Date("March 18, 2026 00:00:00").getTime();
 
-var tihttps://sond34.github.io/birthday-surprise/mer = setInterval(function(){
+var x = setInterval(function(){
 
 var now = new Date().getTime();
-
-var distance = birthday - now;
+var distance = countDownDate - now;
 
 var days = Math.floor(distance/(1000*60*60*24));
-
 var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
-
 var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
-
 var seconds = Math.floor((distance%(1000*60))/1000);
 
 document.getElementById("countdown").innerHTML =
@@ -94,7 +97,7 @@ days+"d "+hours+"h "+minutes+"m "+seconds+"s";
 
 if(distance < 0){
 
-clearInterval(timer);
+clearInterval(x);
 
 document.getElementById("countdown").style.display="none";
 
